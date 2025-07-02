@@ -1,2 +1,2 @@
-line from dev2
-line from dev2
+hello from both main and dev branch
+
