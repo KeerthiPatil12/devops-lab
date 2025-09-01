@@ -1,2 +1,141 @@
-hello from both main and dev branch
+Create a simple navigation menu using routing.
+
+app.jsx
+
+import Home from './Home'
+import { Routes,Route } from 'react-router-dom'
+import About from './about'
+import Services from './services'
+import Contact from './contact'
+import Header from './Header'
+import './css/style.css'
+const App = () => {
+  return (
+    <div className='container'>
+    <Header/>
+      <Routes>
+       <Route path="/"element={<Home/>}/>
+
+
+        <Route path="/services" element={<Services/>}/>
+         <Route path="/about"element={<About/>}/>
+          <Route path="/contact"element={<Contact/>}/>
+      </Routes>
+
+
+    </div>
+    
+  )
+}
+
+export default App 
+
+style.css
+
+.container{
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100%;
+}
+
+ .header{ 
+    border: 2px solid black;
+    height: 20%;
+    list-style: none;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+}
+
+ .home{ 
+    border: 2px solid black;
+    height: 60%; 
+}
+
+ .footer{ 
+       border: 2px solid black;
+       height: 20%; 
+}
+
+header.jsx
+
+import './css/style.css'
+import { Link } from 'react-router-dom';
+const Header = () => {
+  return (
+    <div className='header'>
+    <Link to="/"><li>home</li></Link>
+    <Link to="/services"><li>services</li></Link>
+    <Link to="/about us"><li>about us</li></Link>
+    <Link to="/contact"><li>contact</li></Link>
+    </div>
+  )
+}
+
+export default Header
+
+main.jsx
+
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import App from './App.jsx'
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+
+createRoot(document.getElementById('root')).render(
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+)
+
+
+
+Contact.jsx
+
+import React from 'react'
+const contact = () => {
+  return (
+    <div>contact</div>
+  )
+}
+
+export default contact
+
+Home.jsx
+import React from 'react'
+
+const Home = () => {
+  return (
+    <div className='home'>home</div>
+  )
+}
+
+export default Home
+
+ About.jsx
+import React from 'react'
+
+const about = () => {
+  return (
+    <div>about</div>
+  )
+}
+
+export default about
+
+Service.jsx
+import React from 'react'
+
+const services = () => {
+  return (
+    <div>services</div>
+  )
+}
+
+export default services
+
+
+
+
 
